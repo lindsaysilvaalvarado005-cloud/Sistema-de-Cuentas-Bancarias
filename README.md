@@ -1,3 +1,6 @@
+PREGUNTAS DE REPASO
+
+
 a) Si quita throws SaldoInsuficienteException de la interface OperacionesBancarias pero lo deja en CuentaAhorros, ¿el código compila? ¿Por qué?
 
 El código no compilara. Porque SaldoInsuficienteException hereda de Exception, siendo una excepción verificada que debe declararse mediante throws. Al quitarla de la interfaz, el método retirar ya no contempla esa excepción. Por eso, cuando CuentaAhorros intenta incluirla nuevamente al sobrescribir el método, Java detecta que no coincide con lo establecido en la interfaz y genera un error de compilación.
