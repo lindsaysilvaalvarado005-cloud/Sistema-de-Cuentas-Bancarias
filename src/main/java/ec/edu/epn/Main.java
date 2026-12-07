@@ -45,14 +45,12 @@ public class Main {
         }
 
         try {
-            ahorro =new CuentaAhorros("1234","Samuel Yunda",45);
             ahorro.depositar(-50);
         }catch (MontoInvalidoException e){
             System.out.println("[MontoInvalidoException]"+e.getMessage());
         }
 
         try {
-            ahorro =new CuentaAhorros("1234","Jairo Vasquez",45);
             ahorro.retirar(1000);
         }catch (SaldoInsuficienteException e){
             System.out.println("[SaldoInsuficienteException]"+e.getMessage());
@@ -61,14 +59,12 @@ public class Main {
         }
 
         try {
-            corriente =new CuentaCorriente("1234","Carlos Almeida",650);
             corriente.retirar(1);
         }catch (SaldoInsuficienteException e){
             System.out.println("[SaldoInsuficienteException]"+e.getMessage());
         }
 
         try {
-            corriente =new CuentaCorriente("5678","Franco Salcedo",560);
             corriente.transferir(10,"5678");
         }catch (IllegalArgumentException e){
             System.out.println("[IllegalArgumentException]"+e.getMessage());

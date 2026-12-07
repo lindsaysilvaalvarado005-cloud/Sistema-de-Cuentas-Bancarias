@@ -14,7 +14,7 @@ public class CuentaCorriente implements OperacionesBancarias, Transferible {
     public CuentaCorriente(String numeroCuenta, String titular, double saldoInicial) {
        setNumeroCuenta(numeroCuenta);
        setTitular(titular);
-        if(saldo<0){
+        if(saldoInicial<0){
             throw new IllegalArgumentException("El saldo inicial no puede ser negativo: " + saldoInicial);
         }
         this.saldo=saldoInicial;
@@ -66,7 +66,7 @@ public class CuentaCorriente implements OperacionesBancarias, Transferible {
         validarMonto(monto);
         if(saldo - monto<SOBREGIRO){
             throw new SaldoInsuficienteException("Sobregiro excedido  en cuenta "
-                    + numeroCuenta + ": saldo $" + saldo + ", límite  -$"
+                    + numeroCuenta + ": saldo $" + saldo + ", limite  $"
                     + SOBREGIRO);
         }
         saldo -= monto;
@@ -84,17 +84,23 @@ public class CuentaCorriente implements OperacionesBancarias, Transferible {
     @Override
     public void transferir(double monto, String cuentaDestino) throws SaldoInsuficienteException {
         validarMonto(monto);
-        setNumeroCuenta(numeroCuenta);
-        if(cuentaDestino.equals(numeroCuenta)){
+        if (cuentaDestino == null || cuentaDestino.length() != 4) {
+            throw new IllegalArgumentException("El numero de cuenta destino debe tener 4 digitos: " + cuentaDestino);
+        }
+        try {
+            Integer.parseInt(cuentaDestino);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("El numero de cuenta destino debe tener 4 digitos: " + cuentaDestino);
+        }
+        if (cuentaDestino.equals(numeroCuenta)) {
             throw new IllegalArgumentException("No se puede transferir a la misma cuenta");
         }
-
-        if(saldo - monto<SOBREGIRO){
-            throw new SaldoInsuficienteException("Sobregiro excedido  en cuenta "
-                    + numeroCuenta + ": saldo $" + saldo + ", límite  -$"
+        if (saldo - monto < SOBREGIRO) {
+            throw new SaldoInsuficienteException("Sobregiro excedido en cuenta "
+                    + numeroCuenta + ": saldo $" + saldo + ", limite $"
                     + SOBREGIRO);
         }
-        saldo-=monto;
-        System.out.println("Transferencia: $"+monto+" a cuenta "+cuentaDestino+"- Saldo: $"+saldo);
+        saldo -= monto;
+        System.out.println("Transferencia: $" + monto + " a cuenta " + cuentaDestino + " - Saldo: $" + saldo);
     }
 }
